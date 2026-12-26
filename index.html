@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guimaras wind turbine fire: a possible sequence in 3D</title>
+<meta name="description" content="Interactive 3D illustration of the 24 December 2026 fire at Turbine No. 5, San Lorenzo, Guimaras. Reported facts are kept apart from the possible scenario.">
+<meta property="og:title" content="Guimaras wind turbine fire: a possible sequence in 3D">
+<meta property="og:description" content="Interactive illustration from public reports. The official cause has not been announced.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://polyphase123.github.io/guimaras-turbine-fire/preview.jpg">
+<meta property="og:url" content="https://polyphase123.github.io/guimaras-turbine-fire/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%231d3a4a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16 14v16M16 14V2M16 14l10 6M16 14L6 20'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--ink:#14262f;--mute:#4c606a;--paper:#fbfaf6;--line:#d5d9d6;--rep:#1f5f8b;--pho:#6a4a8c;--sce:#a8400f;font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#bcd6e6}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f0a030;outline-offset:2px}
+header{position:fixed;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+header>*{pointer-events:auto}
+.head{max-width:400px;background:var(--paper);border-radius:10px;padding:12px 15px}
+h1{font-size:18px;line-height:1.25;margin:0 0 4px;font-weight:700;text-wrap:balance}
+.head p{margin:0;font-size:13.5px;line-height:1.4;color:var(--sce);font-weight:600}
+.btn{background:var(--paper);border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;min-height:42px;white-space:nowrap}
+.btn:hover{background:#fff}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(860px,calc(100% - 24px));background:var(--paper);border-radius:12px;padding:14px 18px 14px}
+.row{display:flex;gap:10px;align-items:center}
+#stage{min-height:74px}
+.t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+h2{font-size:17px;margin:0;font-weight:700}
+.tag{font-size:12.5px;font-weight:700;color:#fff;border-radius:5px;padding:2px 8px}
+.Reported{background:var(--rep)}.Photo{background:var(--pho)}.Scenario{background:var(--sce)}
+#desc{margin:5px 0 8px;font-size:14.5px;line-height:1.45;color:#2b3e47;max-width:72ch}
+#play{background:var(--ink);color:#fff;border:0;border-radius:8px;min-width:92px;height:42px;font-weight:700;font-size:14.5px}
+#play:hover{background:#25414f}
+.track{flex:1;position:relative;padding:8px 0}
+input[type=range]{width:100%;margin:0;height:24px;accent-color:var(--sce);display:block}
+.views{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.views button{background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:600;min-height:38px}
+.views button:hover{border-color:#8fa0a6}.views button[aria-pressed=true]{background:#e4ebe9;border-color:#6d828a}
+.clock{font-size:13.5px;color:var(--mute);margin-left:auto}
+.lab{position:fixed;left:0;top:0;font-size:12.5px;font-weight:600;background:var(--ink);color:#fff;border-radius:5px;padding:3px 7px;pointer-events:none;white-space:nowrap;visibility:hidden}
+dialog{border:0;border-radius:12px;max-width:640px;width:calc(100% - 28px);max-height:86vh;padding:22px 24px;color:var(--ink);background:var(--paper);overflow:auto}
+dialog::backdrop{background:rgba(12,24,30,.55)}
+dialog h2{font-size:20px;margin:0 0 8px}dialog h3{font-size:15px;margin:18px 0 5px}
+dialog p,dialog li{font-size:14.5px;line-height:1.5;margin:0 0 6px}dialog ul{padding-left:19px;margin:0}a{color:var(--rep)}
+#fail{display:none;position:fixed;inset:0;place-content:center;text-align:center;padding:30px;font-size:16px}
+@media(max-width:640px){h1{font-size:15.5px}.head{padding:9px 12px}.head p{font-size:12.5px}.btn{padding:9px 11px;font-size:13px}#dock{padding:11px 13px}#desc{font-size:13.5px;line-height:1.4}#stage{min-height:98px}h2{font-size:15.5px}.clock{width:100%;margin:2px 0 0}#play{min-width:78px}.lab{font-size:11px;padding:2px 5px}}
+@media(max-height:520px){#desc{display:none}#stage{min-height:0}.head p{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="3D view of a wind turbine with a fire spreading through its nacelle"></canvas>
+<header>
+ <div class="head"><h1>Guimaras wind turbine fire, 24 December 2026</h1><p>A possible sequence. The official cause has not been announced.</p></div>
+ <button class="btn" id="src">Sources and limits</button>
+</header>
+<section id="dock" aria-label="Fire timeline">
+ <div id="stage" aria-live="polite"><div class="t"><h2 id="ttl"></h2><span class="tag" id="tag"></span><span class="clock" id="clock"></span></div><p id="desc"></p></div>
+ <div class="row"><button id="play">Play</button><div class="track"><input id="time" type="range" min="0" max="1000" value="0" aria-label="Position in the sequence"></div></div>
+ <div class="views"><button data-v="whole">Whole turbine</button><button data-v="nacelle">Nacelle</button><button data-v="inside">Inside</button></div>
+</section>
+<div id="fail"><p>This page needs WebGL to draw the 3D scene. Please try a current version of Chrome, Edge, Firefox or Safari.</p></div>
+<dialog id="dlg" aria-labelledby="dt">
+ <h2 id="dt">Sources and limits</h2>
+ <p>This is an independent illustration made from public sources as of 26 December 2026. It isn't an investigation report, and it isn't affiliated with the Bureau of Fire Protection (BFP), the operator or the turbine maker.</p>
+ <h3>Reported</h3>
+ <ul>
+  <li>Black smoke first came from the rear of the nacelle of Wind Turbine No. 5 in Sitio Bangkiling, Barangay Suclaran, San Lorenzo, and flames followed. <a href="https://iloilo.bomboradyo.com/wind-turbine-sa-san-lorenzo-guimaras-nasunog/">Bombo Radyo Iloilo, 24 December</a></li>
+  <li>It started around noon, burned for about two hours, and was declared out about five hours after it began. 59 people from 13 houses were evacuated. No one was hurt and no house was damaged. The BFP had not yet determined where the fire started. <a href="https://iloilo.bomboradyo.com/masobra-50-ka-tawo-gin-evacuate-kasunod-sang-sunog-sa-wind-turbine-sa-san-lorenzo-guimaras/">Bombo Radyo Iloilo, 25 December</a></li>
+ </ul>
+ <h3>Seen in the press photos</h3>
+ <ul><li>The photos in those reports show flames at the front of the roof beside the hub, then a charred tail and roof with brown streaks down the tower.</li></ul>
+ <h3>Possible scenario</h3>
+ <ul>
+  <li>The starting point shown here is the transformer in the tail. The farm is listed with <a href="https://www.thewindpower.net/windfarm_en_22151_san-lorenzo.php">Gamesa G90 turbines</a>, and the <a href="https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/5/8632/files/2019/01/2009-dic-G90-ingles-01-1nkai6l.pdf">maker's drawing</a> puts the transformer in the tail, where smoke was first seen. That fits, but it proves nothing.</li>
+  <li>Other sources are possible, including the generator, control cabinets, brake, maintenance work or lightning. A <a href="https://publications.iafss.org/publications/fss/11/983/view/fss_11-983.pdf">2014 study of turbine fires</a> lists lightning, electrical faults and hot surfaces among the common ones.</li>
+  <li>The path and pace of the fire between the reported moments are assumed.</li>
+ </ul>
+ <h3>Limits of the model</h3>
+ <ul>
+  <li>Flames, smoke and timing are illustrated, not calculated.</li>
+  <li>The 78 m height, 90 m rotor and layout follow the maker's brochure. Other sizes are estimates, and the position of the control cabinets is assumed.</li>
+ </ul>
+ <p style="margin-top:16px"><button class="btn" id="close" style="background:#14262f;color:#fff">Close</button></p>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
