@@ -7,7 +7,7 @@ const nearUrl='near.jpg',farUrl='ground.jpg'; // in the site root
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=(a,b,x)=>(x=clamp((x-a)/(b-a)),x*x*(3-2*x));
 // [position in the sequence, title, kind, clock, text]
 const STAGES=[
- [0,'Before the fire','Scenario','Thursday 24 Dec, before 12:25 PM','The covers on this side are taken off so you can see inside. Reports don’t say whether No. 5 was running or under maintenance.'],
+ [0,'Before the fire','Scenario','Before 12:25 PM','The covers on this side are taken off so you can see inside. Reports don’t say whether No. 5 was running or under maintenance.'],
  [.06,'Black smoke from the tail','Reported','About 12:25 PM (police)','Thick smoke was first seen at the rear of the nacelle. This model starts it at the transformer, which is an assumption.'],
  [.2,'Flames break out','Reported','Exact time not reported','Flames followed the smoke. The spot shown here, above the transformer, is assumed.'],
  [.36,'The fire moves forward','Scenario','Exact time not reported','The fire runs along the fiberglass roof, over the generator and gearbox. This path is assumed.'],
@@ -124,20 +124,18 @@ const labs=[['Transformer',[0,4.96,1.25]],['Generator',[.1,3.1,1]],['Gearbox',[.
 labs.push(label('No. 5',[0,128,0],'farm'));
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.minDistance=9;ctl.maxDistance=2600;ctl.maxPolarAngle=Math.PI*.93;ctl.enablePan=false;
 const VIEWS={inside:{p:[21,85.5,-8.5],t:[0,78.4,-1.2],w:12.6,h:7.4},nacelle:{p:[31,72,-9],t:[0,79.5,-3.5],w:17,h:11},whole:{p:[205,38,-85],t:[0,62,-10],w:76,h:128},farm:{p:[620,330,560],t:[0,20,-260],w:640,h:400}};
-let view='',fly=null;
-function aim(k){const v=VIEWS[k],t=new T.Vector3(...v.t),d=new T.Vector3(...v.p).sub(t).normalize(),f=Math.tan(cam.fov*Math.PI/360),r=Math.max(v.h/(2*f),v.w/(2*f*cam.aspect));const p=t.clone().addScaledVector(d,r);p.y=Math.max(p.y,3);return{p,t}}
-function go(k,sec=1.6){view=k;const a=aim(k);if(sec)fly={a:cam.position.clone(),b:ctl.target.clone(),...a,s:performance.now(),d:sec*1e3};else{cam.position.copy(a.p);ctl.target.copy(a.t);fly=null}
+let view='',fly=null,moved=false,ready=false;
+function aim(k){const top=$('.top').offsetHeight-8,H=box.clientHeight,v=VIEWS[k],t=new T.Vector3(...v.t),d=new T.Vector3(...v.p).sub(t).normalize(),f=Math.tan(cam.fov*Math.PI/360),r=Math.max(v.h/(2*f)*H/Math.max(60,H-top-14),v.w/(2*f*cam.aspect));const p=t.clone().addScaledVector(d,r);p.y=Math.max(p.y,3);return{p,t}}
+function go(k,sec=1.6){view=k;moved=false;const a=aim(k);if(sec)fly={a:cam.position.clone(),b:ctl.target.clone(),...a,s:performance.now(),d:sec*1e3};else{cam.position.copy(a.p);ctl.target.copy(a.t);fly=null}
  lid.forEach(m=>m.visible=k!=='inside');dims.forEach(d=>d.value=k==='inside'?.8:1);document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k))}
-ctl.addEventListener('start',()=>{fly=null;$('#hint')?.remove()});
+ctl.addEventListener('start',()=>{fly=null;moved=true;$('#hint')?.remove()});
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 let tl=0,play=false,cur=-1;const LEN=48,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stage(){let i=0;STAGES.forEach((s,k)=>{if(tl>=s[0]-1e-6)i=k});if(i===cur)return;cur=i;const s=STAGES[i];$('#ttl').textContent=s[1];$('#tag').textContent=KIND[s[2]];$('#tag').className='tag '+s[2];$('#clock').textContent=s[3];$('#desc').textContent=s[4]}
 function setPlay(p){play=p;$('#play').textContent=p?'Pause':tl>=1?'Replay':'Play'}
 $('#play').onclick=()=>{if(!play&&tl>=1)tl=0;setPlay(!play)};
 $('#time').oninput=e=>{tl=e.target.value/1e3;setPlay(false)};
-const bigBtn=$('#big');bigBtn.onclick=()=>{const on=document.body.classList.toggle('full');bigBtn.textContent=on?'Close':'Full screen';bigBtn.setAttribute('aria-pressed',on);if(!on)scrollTo(0,0)};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('full'))bigBtn.click()});
-function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(view&&!fly)go(view,0)}
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.setViewOffset(w,h,0,-($('.top').offsetHeight-22)/2,w,h);if(view&&!fly&&!moved)go(view,0);if(ready)draw(performance.now())} // redraw at once, a resize clears the canvas
 new ResizeObserver(size).observe(box);size();stage();setPlay(false);go('inside',0);
 let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(box);
 const v=new T.Vector3();let last=performance.now(),clock=20;
@@ -151,5 +149,5 @@ function draw(now){
  ctl.update();if(cam.position.y<2)cam.position.y=2;R.render(scene,cam);
  const used=[];for(const [e,p,w] of labs){v.copy(p).project(cam);const s=view===w&&!fly&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1;e.style.visibility=s?'visible':'hidden';if(s){const X=(v.x+1)/2*box.clientWidth,W=e.offsetWidth/2+3;let Y=(1-v.y)/2*box.clientHeight;while(used.some(u=>Math.abs(u[0]-X)<u[2]+W&&Math.abs(u[1]-Y)<25))Y-=4;used.push([X,Y,W]);e.style.transform=`translate(${X}px,${Y}px) translate(-50%,-100%)`}}
 }
-let hold=false;(function loop(now){requestAnimationFrame(loop);if(!hold&&seen&&!document.hidden)draw(now||performance.now());else last=now||last})();
+ready=true;let hold=false;(function loop(now){requestAnimationFrame(loop);if(!hold&&seen&&!document.hidden)draw(now||performance.now());else last=now||last})();
 window.__sim={hold:b=>hold=b,set(t,k){tl=t;$('#time').value=t*1e3;setPlay(false);if(k)go(k,0);clock=40;draw(performance.now());draw(performance.now())},cam,ctl,info:()=>R.info.render};

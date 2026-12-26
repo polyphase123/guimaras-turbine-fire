@@ -1,6 +1,6 @@
 # Guimaras wind turbine fire: a possible sequence in 3D
 
-An interactive 3D illustration of the 24 December 2026 fire at Wind Turbine No. 5, San Lorenzo, Guimaras. It opens inside the nacelle and also covers the reported times, turbine size, cost estimate, usual warranty practice, map, grid notices, and the videos and photos of the fire.
+An interactive 3D illustration of the 24 December 2026 fire at Wind Turbine No. 5, San Lorenzo, Guimaras. It opens inside the nacelle and is laid out like a phone app, with tabs for the reported times, turbine size, cost estimate, usual warranty practice, map, grid notices, and the videos and photos of the fire.
 
 **Open it:** https://polyphase123.github.io/guimaras-turbine-fire/
 
@@ -18,3 +18,4 @@ The page source is in `src/`. Run `npm install` and `npm run build` there to reb
 - Contains modified Copernicus Sentinel data 2026
 - Elevation: Terrain Tiles on AWS
 - 3D rendering: [three.js](https://threejs.org) (MIT)
+- Font: Archivo (SIL Open Font License)

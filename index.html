@@ -11,118 +11,140 @@
 <meta property="og:image" content="https://polyphase123.github.io/guimaras-turbine-fire/preview.jpg">
 <meta property="og:url" content="https://polyphase123.github.io/guimaras-turbine-fire/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fbfaf6">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%231d3a4a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16 14v16M16 14V2M16 14l10 6M16 14L6 20'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%2314213d' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M16 14v16M16 14V2M16 14l10 6M16 14L6 20'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Turbine fire">
 <style>
-:root{--ink:#14262f;--mute:#4c606a;--paper:#fbfaf6;--card:#fff;--line:#d9dcd6;--rep:#1f5f8b;--pho:#6a4a8c;--sce:#a8400f;font-family:"Avenir Next","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);font-size:16px;line-height:1.55}
-button{font:inherit;color:inherit;cursor:pointer}a{color:var(--rep);text-underline-offset:2px}
-:focus-visible{outline:3px solid #f0a030;outline-offset:2px}
-.top{padding:max(12px,env(safe-area-inset-top)) 16px 10px;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline}
-h1{font-size:clamp(18px,2.4vw,24px);line-height:1.25;margin:0;font-weight:700;text-wrap:balance}
-.top p{margin:0;font-size:14.5px;color:var(--sce);font-weight:600}
-#sim{display:flex;flex-direction:column}
-#view{position:relative;overflow:hidden;background:#bcd6e6;height:min(56svh,560px)}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+:root{--ink:#14213d;--ink2:#33415c;--ink3:#5b677e;--paper:#eef1f5;--surface:#fff;--line:#dde3eb;--blue:#2d5bd7;--fire:#b8430f;--violet:#6b46c1;--nav:calc(56px + env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{font-family:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;font-size:14.5px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}
+a{color:var(--blue);text-underline-offset:2px}:focus-visible{outline:3px solid #f0a030;outline-offset:-2px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#app{position:relative;width:100%;height:100%;height:100dvh;background:var(--surface);overflow:hidden;display:flex;flex-direction:column}
+.views{position:relative;flex:1;min-height:0}
+.view{position:absolute;inset:0;display:none;flex-direction:column;background:var(--surface)}.view.active{display:flex}
+.vh{padding:calc(12px + env(safe-area-inset-top,0px)) 14px 10px;border-bottom:1px solid var(--line);flex:none}
+.vh h2{font-size:20px;line-height:1.15;font-weight:800;font-stretch:88%;letter-spacing:-.015em}.vh p{font-size:12.5px;line-height:1.35;color:var(--ink3);margin-top:2px}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--paper);padding:10px 12px 24px}
+.scroll>*{max-width:680px;margin-left:auto;margin-right:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;color:var(--ink2)}
+.card.key{border-left:3px solid var(--ink)}.card.fire{border-left:3px solid var(--fire)}
+.card h3{font-size:16.5px;line-height:1.25;font-weight:750;color:var(--ink);margin:0 0 6px}.card h4{font-size:14.5px;font-weight:700;color:var(--ink);margin:14px 0 5px}
+.card p{margin:0 0 9px}.card>:last-child{margin-bottom:0}.card ul{margin:0 0 9px;padding-left:18px}.card li{margin-bottom:6px}.card b{color:var(--ink)}
+.note{font-size:12.5px;line-height:1.45;color:var(--ink3)}
+/* 3D tab */
+#view{position:relative;flex:1;min-height:0;overflow:hidden;background:#bcd6e6}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.lab{position:absolute;left:0;top:0;font-size:12px;font-weight:600;background:var(--ink);color:#fff;border-radius:5px;padding:3px 7px;pointer-events:none;white-space:nowrap;visibility:hidden}
-#big{position:absolute;right:10px;top:10px;background:var(--paper);border:0;border-radius:9px;min-height:44px;padding:0 14px;font-size:14px;font-weight:600}
-#hint{position:absolute;left:10px;bottom:10px;margin:0;background:rgba(20,38,47,.8);color:#fff;font-size:13px;border-radius:6px;padding:4px 9px;pointer-events:none}
-#dock{padding:10px 16px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
-.views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
-.views button{background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 6px;font-size:14px;font-weight:600;min-height:44px}
-.views button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.row{display:flex;gap:12px;align-items:center}
-#play{background:var(--sce);color:#fff;border:0;border-radius:8px;min-width:92px;height:46px;font-weight:700}
-input[type=range]{flex:1;min-width:0;margin:0;height:44px;accent-color:var(--sce)}
-#stage{min-height:112px;margin-top:6px}
-.t{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center}.t h2{font-size:17px;margin:0}
-.tag{font-size:12.5px;font-weight:700;color:#fff;border-radius:5px;padding:2px 8px}
-.Reported{background:var(--rep)}.Photo{background:var(--pho)}.Scenario{background:var(--sce)}
-.clock{font-size:14.5px;font-weight:600;color:var(--mute);width:100%}
-#desc{margin:4px 0 0;font-size:15px;line-height:1.45;max-width:72ch}
-body.full{overflow:hidden}body.full #sim{position:fixed;inset:0;z-index:9;background:var(--paper)}body.full #view{flex:1;height:auto}body.full #dock{padding-bottom:max(10px,env(safe-area-inset-bottom))}body.full #desc{display:none}body.full #stage{min-height:0}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-nav a{flex:none;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:var(--card)}
-main{max-width:820px;margin:0 auto;padding:4px 16px 60px}
-main section{padding:26px 0 4px;scroll-margin-top:4px}main h2{font-size:23px;line-height:1.25;margin:0 0 8px;text-wrap:balance}main h3{font-size:16.5px;margin:20px 0 6px}
-main p{margin:0 0 10px;max-width:68ch}main ul{margin:0 0 10px;padding-left:20px;max-width:68ch}main li{margin-bottom:6px}
-.note{font-size:14.5px;color:var(--mute)}
-.when{list-style:none;padding:0;max-width:none}.when li{display:grid;grid-template-columns:104px 1fr;gap:2px 14px;padding:11px 0;border-top:1px solid var(--line);margin:0}.when b{font-variant-numeric:tabular-nums}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.35;color:var(--mute)}.facts b{display:block;font-size:26px;line-height:1.15;color:var(--ink)}
-.bars{margin:14px 0 10px;display:grid;gap:11px}.bars div{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:15px}.bars b{font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:12px;border-radius:0 4px 4px 0;background:#7f98a3;width:calc(var(--w)*1%);min-width:3px}.bars .hi i{background:var(--sce)}
-.bars .sum{border-top:1px solid var(--line);padding-top:9px;font-weight:700}
-#map{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);max-width:560px;aspect-ratio:1142/1120}
-#map img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}#map .d{position:absolute;left:0;top:0;width:100%;aspect-ratio:1142/1659}
-#map .d i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--ink);border:2px solid #fff}
-#map .d .five{width:20px;height:20px;margin:-10px;background:var(--sce);z-index:2}
-#map .d span{position:absolute;transform:translate(16px,-50%);background:var(--sce);color:#fff;font-weight:700;font-size:13px;border-radius:5px;padding:2px 8px;white-space:nowrap}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
-.vids{display:grid;gap:18px;margin:14px 0}.vids figure{margin:0}.vids iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#dfe5e4;display:block}figcaption{font-size:14.5px;margin-top:6px;color:var(--mute)}
-.pics{list-style:none;padding:0}.pics li{padding:10px 0;border-top:1px solid var(--line);margin:0}
-footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
-#fail{display:none;position:absolute;inset:0;place-content:center;text-align:center;padding:30px;background:#e4ebe9}
-@media(min-width:700px){.top{padding-left:24px;padding-right:24px}#view{height:min(66vh,760px)}#dock{padding:12px 24px 16px;display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center}.views{margin:0;grid-template-columns:repeat(4,auto)}.views button{padding:0 16px}#stage{grid-column:1/-1;min-height:74px}.clock{width:auto;margin-left:auto}.facts{grid-template-columns:repeat(4,1fr)}.vids{grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr}.vids .fb{grid-column:2;grid-row:1/span 3}nav{justify-content:center}}
-@media(max-width:380px){.views button{font-size:13px;padding:0 2px}}
-@media(orientation:landscape) and (max-height:480px){#view{height:72svh}}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 14px;background:linear-gradient(180deg,rgba(238,241,245,.97) 0,rgba(238,241,245,.9) 72%,rgba(238,241,245,0));pointer-events:none}
+.top>*{pointer-events:auto}.brand{display:flex;gap:10px;align-items:center}
+.mark{flex:none;width:36px;height:36px;border-radius:10px;background:var(--ink);color:#ffd166;display:grid;place-items:center}
+h1{font-size:18px;line-height:1.1;font-weight:800;font-stretch:88%;letter-spacing:-.015em}.brand p{font-size:12px;color:var(--ink2);line-height:1.3}
+.chips{display:flex;gap:6px;margin-top:8px}.chips button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600;padding:0 4px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ribbon{margin-top:7px;background:var(--ink);color:#fff;border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.3;font-weight:600}.ribbon b{color:#ffd166}
+.lab{position:absolute;left:0;top:0;font-size:11.5px;font-weight:650;background:var(--ink);color:#fff;border-radius:7px;padding:3px 7px;pointer-events:none;white-space:nowrap;visibility:hidden}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;background:rgba(20,33,61,.82);color:#fff;font-size:12px;border-radius:8px;padding:4px 10px;pointer-events:none;white-space:nowrap}
+#sheet{position:relative;flex:none;background:#fff;border-radius:18px 18px 0 0;margin-top:-16px;padding:16px 14px 12px;box-shadow:0 -12px 32px -18px rgba(20,33,61,.4)}
+#sheet::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:var(--line)}
+.t{display:grid;grid-template-columns:1fr 40px;gap:0 8px;align-items:start}.t h2{font-size:19px;line-height:1.2;font-weight:800;font-stretch:88%;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;margin-top:4px;font-size:13px;color:var(--ink3);font-weight:600}
+.tag{font-size:11.5px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px}.Reported{background:var(--blue)}.Photo{background:var(--violet)}.Scenario{background:var(--fire)}
+#fold{width:40px;height:40px;border:0;border-radius:50%;background:var(--paper);display:grid;place-items:center}#fold .ico{width:18px;height:18px;transition:transform .2s}
+#desc{margin-top:6px;font-size:14px;line-height:1.42;color:var(--ink2);min-height:4.26em}#sheet.min #desc{display:none}#sheet.min #fold .ico{transform:rotate(180deg)}
+.row{display:flex;gap:12px;align-items:center;margin-top:8px}#play{background:var(--ink);color:#fff;border:0;border-radius:10px;min-width:88px;height:44px;font-weight:700}
+input[type=range]{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--fire)}
+#fail{display:none;position:absolute;inset:0;place-content:center;text-align:center;padding:30px;background:var(--paper)}
+/* content */
+.when{list-style:none;padding:0!important;margin:0!important}.when li{position:relative;padding:0 0 14px 24px;margin:0}.when li::before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--ink3);background:#fff;z-index:1}.when li:first-child::before{background:var(--fire);border-color:var(--fire)}.when li:not(:last-child)::after{content:"";position:absolute;left:5px;top:12px;bottom:-4px;width:2px;background:var(--line)}.when li:last-child{padding-bottom:0}
+.when b{display:block;font-size:18px;line-height:1.2;font-weight:750;font-stretch:85%;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.facts div{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.35;color:var(--ink3)}.facts div:first-child{border-left-color:var(--fire)}
+.facts b{display:block;font-size:25px;line-height:1.1;font-weight:750;font-stretch:78%;color:var(--ink);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.bars{margin:12px 0 10px;display:grid;gap:10px}.bars div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px}.bars b{font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:#93a1b9;width:calc(var(--w)*1%)}.bars .hi i{background:var(--fire)}.bars .sum{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
+#map{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1142/1120;margin-bottom:10px}#map img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}#map .d{position:absolute;left:0;top:0;width:100%;aspect-ratio:1142/1659}
+#map .d i{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--ink);border:2px solid #fff}#map .d .five{width:20px;height:20px;margin:-10px;background:var(--fire);z-index:2}
+#map .d span{position:absolute;transform:translate(15px,-50%);background:var(--fire);color:#fff;font-weight:700;font-size:12px;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.links a{display:grid;place-items:center;text-align:center;min-height:44px;padding:4px 8px;border-radius:10px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:650;text-decoration:none}
+figure.card{padding:0;overflow:hidden}figure iframe{width:100%;aspect-ratio:16/9;border:0;background:#dfe4ec;display:block;margin:0 auto}figcaption{font-size:13px;line-height:1.4;padding:9px 13px 11px}
+.pics{list-style:none;padding:0!important}.pics li{padding:9px 0;border-top:1px solid var(--line);margin:0!important}.pics li:first-child{border:0;padding-top:0}
+/* tab bar */
+.nav{flex:none;height:var(--nav);padding:0 0 env(safe-area-inset-bottom,0px);border-top:1px solid var(--line);background:#fff;display:flex}
+.nav button{position:relative;flex:1;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink3);font-size:11px;font-weight:600;padding:0}
+.nav button[aria-current]{color:var(--ink)}.nav button::after{content:"";position:absolute;top:-1px;left:50%;width:0;height:2px;background:var(--ink);transform:translateX(-50%);transition:width .2s}.nav button[aria-current]::after{width:22px}
+.intro{display:none}
+@media(min-width:860px) and (min-height:620px) and (hover:hover){
+ body{background:linear-gradient(rgba(20,33,61,.045) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(20,33,61,.045) 1px,transparent 1px) 0 0/48px 48px,var(--paper);gap:72px}
+ #app{max-width:412px;height:94vh;max-height:890px;border-radius:28px;box-shadow:0 0 0 1px rgba(20,33,61,.12),0 40px 80px -30px rgba(20,33,61,.45)}
+ .intro{display:block;width:340px}.intro .mark{width:44px;height:44px;border-radius:12px;margin-bottom:22px}
+ .intro strong{display:block;font-size:40px;line-height:1;font-weight:800;font-stretch:88%;letter-spacing:-.015em;margin-bottom:14px}.intro p{font-size:17px;line-height:1.45;color:var(--ink2)}
+ .intro dl{margin:26px 0;padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}.intro dt{font-size:12.5px;color:var(--ink3)}.intro dd{font-size:29px;line-height:1.1;font-weight:750;font-stretch:78%}.intro .hint{font-size:13.5px;color:var(--ink3)}}
+@media(max-height:640px){#desc{min-height:0}.ribbon{padding:4px 10px}}
+@media(max-height:480px){#view-sim.active{flex-direction:row}#sheet{width:300px;margin:0;border-radius:0;padding-top:10px;overflow-y:auto}#sheet::before,#fold{display:none}.brand{display:none}.chips{margin-top:0}}
 </style>
 </head>
 <body>
-<header class="top"><h1>Guimaras wind turbine fire, 24 December 2026</h1><p>A possible sequence, not a finding. The official cause has not been announced.</p></header>
-<div id="sim">
+<aside class="intro" aria-hidden="true"><span class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="1.6"/><path d="M12 11.1V22M12 7.9V1.8M13.4 10.3l5.4 3.1M10.6 10.3l-5.4 3.1"/></svg></span><strong>Guimaras wind turbine fire</strong><p>Look inside Turbine No. 5 and follow one possible sequence of the 24 December 2026 fire.</p>
+<dl><div><dt>Started, per police</dt><dd>12:25 PM</dd></div><div><dt>Turbine size</dt><dd>2 MW</dd></div><div><dt>Budget per turbine</dt><dd>₱239 million</dd></div><div><dt>Official cause</dt><dd>Not known</dd></div></dl>
+<p class="hint">Drag the 3D view to look around. The tabs below it hold the timeline, photos, cost, map and sources.</p></aside>
+<div id="app">
+<main class="views">
+<section class="view active" id="view-sim" aria-label="3D view">
  <div id="view">
   <canvas id="c" role="img" aria-label="3D view inside the nacelle of a wind turbine, with a fire spreading from the tail to the hub"></canvas>
-  <button id="big" aria-pressed="false">Full screen</button>
+  <header class="top">
+   <div class="brand"><span class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="1.6"/><path d="M12 11.1V22M12 7.9V1.8M13.4 10.3l5.4 3.1M10.6 10.3l-5.4 3.1"/></svg></span><div><h1>Guimaras wind turbine fire</h1><p>Turbine No. 5, San Lorenzo, 24 December 2026</p></div></div>
+   <div class="chips" role="group" aria-label="Camera"><button data-v="inside">Inside</button><button data-v="nacelle">Outside</button><button data-v="whole">Whole</button><button data-v="farm">Wind farm</button></div>
+   <p class="ribbon"><b>Possible scenario, not a finding.</b> No official cause yet.</p>
+  </header>
   <p id="hint">Drag to look around, pinch to zoom</p>
   <div id="fail"><p>This page needs WebGL to draw the 3D scene. Please try a current version of Chrome, Edge, Firefox or Safari.</p></div>
  </div>
- <div id="dock" role="group" aria-label="Fire timeline">
-  <div class="views"><button data-v="inside">Inside</button><button data-v="nacelle">Outside</button><button data-v="whole">Whole</button><button data-v="farm">Wind farm</button></div>
+ <div id="sheet" role="group" aria-label="Fire timeline">
+  <div class="t"><div aria-live="polite"><h2 id="ttl"></h2><div class="meta"><span class="tag" id="tag"></span><span id="clock"></span></div></div><button id="fold" aria-label="Hide or show the description" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button></div>
+  <p id="desc"></p>
   <div class="row"><button id="play">Play</button><input id="time" type="range" min="0" max="1000" value="0" aria-label="Position in the sequence"></div>
-  <div id="stage" aria-live="polite"><div class="t"><h2 id="ttl"></h2><span class="tag" id="tag"></span><span class="clock" id="clock"></span></div><p id="desc"></p></div>
  </div>
-</div>
-<nav aria-label="On this page"><a href="#time-of-fire">Time</a><a href="#photos">Photos and videos</a><a href="#turbine">Turbine</a><a href="#cost">Cost</a><a href="#warranty">Warranty</a><a href="#location">Map</a><a href="#grid">Grid notices</a><a href="#sources">Sources</a></nav>
-<main>
-<section id="time-of-fire">
- <h2>It started at about 12:25 PM</h2>
- <p>That time comes from the San Lorenzo police’s initial findings, as posted on Facebook by the <a href="https://www.facebook.com/photo/?fbid=1649358170568995">Iloilo Metropolitan Times</a> and <a href="https://www.facebook.com/photo/?fbid=122149460625082383">TagaBaybay</a>. Both rest on the same police finding. Bombo Radyo Iloilo only says it started at noon.</p>
- <ol class="when">
+</section>
+<section class="view" id="view-time" aria-label="Timeline"><div class="vh"><h2>Timeline</h2><p>What was reported, and when</p></div><div class="scroll" tabindex="0">
+<div class="card fire"><h3>It started at about 12:25 PM</h3>
+<p>That time comes from the San Lorenzo police’s initial findings, as posted on Facebook by the <a href="https://www.facebook.com/photo/?fbid=1649358170568995">Iloilo Metropolitan Times</a> and <a href="https://www.facebook.com/photo/?fbid=122149460625082383">TagaBaybay</a>. Both rest on the same police finding. Bombo Radyo Iloilo only says it started at noon.</p>
+</div><div class="card "><h3>Thursday, 24 December 2026</h3>
+<ol class="when">
   <li><b>12:25 PM</b><span>Thick smoke comes from the rear of the nacelle of Turbine No. 5, then flames. Residents alert the guard on duty. (Police, about this time)</span></li>
   <li><b>2:30 PM</b><span>Bombo Radyo Iloilo publishes its first report.</span></li>
   <li><b>3:31 PM</b><span>Radyo Merkado Iloilo posts drone photos. The nacelle cover is already gone and only light smoke is left.</span></li>
   <li><b>About 5:25 PM</b><span>Declared out. This is worked out from Bombo Radyo’s “about five hours”. No clock time was reported.</span></li>
  </ol>
- <p><b>How long it burned is not settled.</b> Bombo Radyo says about two hours. The person whose video ABS-CBN News shared said about one hour, and heard no explosion.</p>
-</section>
-<section id="photos">
- <h2>Photos and videos of the fire</h2>
- <p>These are shown through the owners’ own channels. No press or social media photo is copied into this site.</p>
- <div class="vids">
-  <figure class="fb"><div id="fb"></div><figcaption>Radyo Merkado Iloilo, drone photos by JD.S, posted 24 December at 3:31 PM. Shown through Facebook.</figcaption></figure>
-  <figure><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/stPhul_5S68" title="GMA 24 Oras report on the wind turbine fire" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>GMA News, 24 Oras</figcaption></figure>
-  <figure><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/lcDufWBa8ns" title="GMA Regional TV video of the smoke" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>GMA Regional TV, the smoke</figcaption></figure>
-  <figure><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Hn53D2X_Tmg" title="News5 short video of the fire" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>News5</figcaption></figure>
-
- </div>
- <h3>See the photos where they were posted</h3>
- <ul class="pics">
+</div><div class="card "><h3>How long it burned is not settled</h3>
+<p>Bombo Radyo says about two hours. The person whose video ABS-CBN News shared said about one hour, and heard no explosion.</p>
+</div>
+</div></section>
+<section class="view" id="view-photos" aria-label="Photos and videos"><div class="vh"><h2>Photos and videos</h2><p>From GMA, News5 and Radyo Merkado Iloilo</p></div><div class="scroll" tabindex="0">
+<figure class="card"><div id="fb"></div><figcaption>Radyo Merkado Iloilo, drone photos by JD.S, posted 24 December at 3:31 PM. Shown through Facebook.</figcaption></figure>
+<figure class="card"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/stPhul_5S68" title="GMA 24 Oras report on the wind turbine fire" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>GMA News, 24 Oras</figcaption></figure>
+<figure class="card"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/lcDufWBa8ns" title="GMA Regional TV video of the smoke" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>GMA Regional TV, the smoke</figcaption></figure>
+<figure class="card"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Hn53D2X_Tmg" title="News5 short video of the fire" allow="fullscreen; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>News5</figcaption></figure><div class="card "><h3>See the photos where they were posted</h3>
+<ul class="pics">
   <li><a href="https://www.facebook.com/photo/?fbid=1763900975751279&set=pcb.1763902962417747">Drone photos of the burned nacelle</a>, Radyo Merkado Iloilo. The final state in the 3D model follows these.</li>
   <li><a href="https://iloilo.bomboradyo.com/masobra-50-ka-tawo-gin-evacuate-kasunod-sang-sunog-sa-wind-turbine-sa-san-lorenzo-guimaras/">Flames beside the hub</a>, Bombo Radyo Iloilo</li>
   <li><a href="https://www.facebook.com/photo/?fbid=122149460625082383">Photos of the fire</a>, TagaBaybay, which credits their owners</li>
  </ul>
-</section>
-<section id="turbine">
- <h2>One 2 MW turbine out of 27</h2>
- <div class="facts"><div><b>2 MW</b>rated size of Turbine No. 5, a Gamesa G90</div><div><b>54 MW</b>the whole San Lorenzo wind farm</div><div><b>78 m</b>tower height to the hub</div><div><b>90 m</b>across the blades</div></div>
- <p>One turbine is about 3.7% of the farm. The farm started commercial operations on 27 December 2014, so No. 5 was about 12 years old. Bombo Radyo reported 19 turbines running and 8 under maintenance, without saying which group No. 5 was in.</p>
+</div><p class="note">These are shown through the owners’ own channels. No press or social media photo is copied into this app.</p>
+</div></section>
+<section class="view" id="view-cost" aria-label="Turbine, cost and warranty"><div class="vh"><h2>Turbine, cost and warranty</h2><p>2 MW Gamesa G90, public estimates only</p></div><div class="scroll" tabindex="0">
+<div class="facts"><div><b>2 MW</b>rated size of Turbine No. 5, a Gamesa G90</div><div><b>54 MW</b>the whole San Lorenzo wind farm</div><div><b>78 m</b>tower height to the hub</div><div><b>90 m</b>across the blades</div></div><div class="card "><h3>One 2 MW turbine out of 27</h3>
+<p>One turbine is about 3.7% of the farm. The farm started commercial operations on 27 December 2014, so No. 5 was about 12 years old. Bombo Radyo reported 19 turbines running and 8 under maintenance, without saying which group No. 5 was in.</p>
  <p class="note">Sources: <a href="https://www.acenrenewables.com/project/guimaras-wind/">ACEN project page</a>, <a href="https://www.acenrenewables.com/wp-content/uploads/2019/08/PHINMAENERGY_Annual_Report_2015.pdf">PHINMA Energy 2015 Annual Report</a>, and the <a href="https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/5/8632/files/2019/01/2009-dic-G90-ingles-01-1nkai6l.pdf">Gamesa G90 brochure</a>.</p>
-</section>
-<section id="cost">
- <h2>Each turbine here was budgeted at roughly ₱240 million installed</h2>
- <p>This is an estimate. No price for Turbine No. 5 has been published, and no official damage figure has been found. The farm’s own numbers, divided by its 27 turbines, give:</p>
- <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(215px,1fr))"><div><b>₱239 million</b>per turbine, from the ₱6.453 billion project budget (<a href="https://www.eco-business.com/news/phinma-invests-p6-5b-in-wind-power-project">Eco-Business</a>, May 2011)</div><div><b>US$3.8 million</b>per turbine, from the ¥10 billion (about US$102 million) construction contract, undersea cable included (<a href="https://evwind.aeeolica.org/?p=36450">REVE</a>, October 2013)</div></div>
- <h3>Where the money goes, delivery included</h3>
- <p>The farm’s split isn’t public. This one applies United States averages for 2023 to a 2 MW turbine. Delivery to an island in the Philippines may cost more.</p>
+</div><div class="card fire"><h3>Each turbine here was budgeted at roughly ₱240 million installed</h3>
+<p>This is an estimate. No price for Turbine No. 5 has been published, and no official damage figure has been found. The farm’s own numbers, divided by its 27 turbines, give:</p>
+</div><div class="facts"><div><b>₱239 million</b>per turbine, from the ₱6.453 billion project budget (<a href="https://www.eco-business.com/news/phinma-invests-p6-5b-in-wind-power-project">Eco-Business</a>, May 2011)</div><div><b>US$3.8 million</b>per turbine, from the ¥10 billion (about US$102 million) construction contract, undersea cable included (<a href="https://evwind.aeeolica.org/?p=36450">REVE</a>, October 2013)</div></div>
+ <div class="card "><h3>Where the money goes, delivery included</h3>
+<p>The farm’s split isn’t public. This one applies United States averages for 2023 to a 2 MW turbine. Delivery to an island in the Philippines may cost more.</p>
  <div class="bars">
   <div class="hi"><span>Turbine: blades, nacelle, tower</span><b>$2.18 M</b><i style="--w:100"></i></div>
   <div class="hi"><span>Delivery</span><b>$0.39 M</b><i style="--w:17.8"></i></div>
@@ -134,62 +156,66 @@ footer{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-
   <div class="sum"><span>Total for 2 MW</span><b>$3.94 M</b></div>
  </div>
  <p class="note">Source: <a href="https://nrel.gov/docs/fy25osti/91775.pdf">NREL, Cost of Wind Energy Review, 2024 edition</a> (land-based, 2023 US dollars per kW, times 2,000 kW). It lands close to the farm’s own US$3.8 million. A replacement today could cost more or less, because this turbine model is old.</p>
-</section>
-<section id="warranty">
- <h2>The usual warranty would have ended years ago</h2>
- <p>Turbine makers usually give a warranty of two to five years. The farm began operating in December 2014, so an ordinary warranty would have ended between about 2016 and 2019. This is general industry practice. The actual contract for these turbines isn’t public.</p>
+</div><div class="card key"><h3>The usual warranty would have ended years ago</h3>
+<p>Turbine makers usually give a warranty of two to five years. The farm began operating in December 2014, so an ordinary warranty would have ended between about 2016 and 2019. This is general industry practice. The actual contract for these turbines isn’t public.</p>
  <ul>
   <li><b>What it usually covers:</b> defects, a promised share of time available to run (often 95% to 97%), and the power curve.</li>
   <li><b>After it ends:</b> owners usually rely on a long-term service agreement and insurance.</li>
   <li><b>What is known here:</b> Gamesa had a six-year full operation and maintenance contract for all 27 turbines from 15 June 2015, so it ran to about June 2021 unless renewed.</li>
  </ul>
  <p class="note">Sources: <a href="https://www.warrantyweek.com/archive/ww20230309.html">Warranty Week, March 2023</a>, <a href="https://esmap.org/sites/esmap.org/files/DocumentLibrary/ESMAP_SAR_EAP_Renewable_Energy_Technical_Due_Diligence_Krohn.pdf">World Bank ESMAP due diligence slides</a>, <a href="https://www.acenrenewables.com/wp-content/uploads/2019/08/PHINMAENERGY_Annual_Report_2015.pdf">PHINMA Energy 2015 Annual Report</a>.</p>
-</section>
-<section id="location">
- <h2>Where it is</h2>
- <p>Sitio Bangkiling, Barangay Suclaran, San Lorenzo, Guimaras. The large dot is the best match for Turbine No. 5, found by comparing the drone photos with the fields, road and coast on the map. It is not an official location.</p>
+</div>
+</div></section>
+<section class="view" id="view-map" aria-label="Map and grid notices"><div class="vh"><h2>Map and grid notices</h2><p>Sitio Bangkiling, Suclaran, San Lorenzo, Guimaras</p></div><div class="scroll" tabindex="0">
+<div class="card "><h3>Turbine No. 5, San Lorenzo</h3>
+<p>Sitio Bangkiling, Barangay Suclaran, San Lorenzo, Guimaras. The large dot is the best match for Turbine No. 5, found by comparing the drone photos with the fields, road and coast on the map. It is not an official location.</p>
  <div id="map" role="img" aria-label="Map of the San Lorenzo wind farm. Turbine No. 5 is near the east coast, with 26 other turbines mostly to the west and south."><img src="map.jpg" alt="" loading="lazy" width="1142" height="1659"><div class="d" id="dots"></div></div>
- <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=10.619754,122.719406">Open in Google Maps</a><a href="https://www.openstreetmap.org/?mlat=10.619754&mlon=122.719406#map=15/10.6198/122.7194">Open in OpenStreetMap</a></div>
- <p class="note">About 10.6198° N, 122.7194° E. The nearest neighbour is about 600 m away. The “Wind farm” view above shows the other 26 turbines at their mapped positions.</p>
-</section>
-<section id="grid">
- <h2>No grid notice about the fire was found</h2>
- <p>Checked on 26 December 2026:</p>
+ <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=10.619754,122.719406">Google Maps</a><a href="https://www.openstreetmap.org/?mlat=10.619754&mlon=122.719406#map=15/10.6198/122.7194">OpenStreetMap</a></div>
+ <p class="note">About 10.6198° N, 122.7194° E. The nearest neighbour is about 600 m away. “Wind farm” in the 3D view shows the other 26 turbines at their mapped positions.</p>
+</div><div class="card key"><h3>No grid notice about the fire was found</h3>
+<p>Checked on 26 December 2026:</p>
  <ul>
   <li><b><a href="https://www.ngcp.ph/">NGCP</a></b> (grid operator): the news and bulletins on its home page had nothing on the fire or Guimaras. The latest items were dated 18 and 22 December. Its separate advisory page did not open.</li>
   <li><b><a href="https://www.iemop.ph/market-data/mpi-advisories/">IEMOP</a></b> (electricity market operator): its market advisories for 25 December don’t mention Guimaras or wind. The file for 24 December, the day of the fire, could not be opened for this check.</li>
  </ul>
  <p>Yellow and red alerts were raised in the Visayas in November and early December 2026. Those came before the fire and are unrelated.</p>
-</section>
-<section id="sources">
- <h2>Sources and limits</h2>
- <p>This is an independent illustration made from public sources as of 26 December 2026. It isn’t an investigation report, and it isn’t affiliated with the Bureau of Fire Protection (BFP), the operator or the turbine maker.</p>
- <h3>Reported</h3>
- <ul>
+</div>
+</div></section>
+<section class="view" id="view-sources" aria-label="Sources and limits"><div class="vh"><h2>Sources and limits</h2><p>Public sources as of 26 December 2026</p></div><div class="scroll" tabindex="0">
+<div class="card key"><h3>Independent illustration</h3>
+<p>This is an independent illustration made from public sources as of 26 December 2026. It isn’t an investigation report, and it isn’t affiliated with the Bureau of Fire Protection (BFP), the operator or the turbine maker.</p>
+</div><div class="card "><h3>Reported</h3>
+<ul>
   <li>Smoke first came from the rear of the nacelle, and flames followed. <a href="https://iloilo.bomboradyo.com/wind-turbine-sa-san-lorenzo-guimaras-nasunog/">Bombo Radyo Iloilo, 24 December</a></li>
   <li>59 people from 13 houses were evacuated. No one was hurt and no house was damaged. The BFP had not yet determined the cause. <a href="https://iloilo.bomboradyo.com/masobra-50-ka-tawo-gin-evacuate-kasunod-sang-sunog-sa-wind-turbine-sa-san-lorenzo-guimaras/">Bombo Radyo Iloilo, 25 December</a></li>
  </ul>
- <h3>Possible scenario</h3>
- <ul>
+</div><div class="card "><h3>Possible scenario</h3>
+<ul>
   <li>The fire is shown starting at the transformer in the tail. The <a href="https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/5/8632/files/2019/01/2009-dic-G90-ingles-01-1nkai6l.pdf">maker’s drawing</a> puts it there, and smoke was first seen there. That fits, but it proves nothing.</li>
   <li>Other sources are possible, including the generator, control cabinets, brake, maintenance work or lightning. A <a href="https://publications.iafss.org/publications/fss/11/983/view/fss_11-983.pdf">2014 study of turbine fires</a> lists lightning, electrical faults and hot surfaces among the common ones.</li>
   <li>The path and pace of the fire between the reported moments are assumed.</li>
  </ul>
- <h3>Limits of the model</h3>
- <ul>
+</div><div class="card "><h3>Limits of the model</h3>
+<ul>
   <li>Flames, smoke and timing are illustrated, not calculated.</li>
   <li>The land uses real elevation, satellite colour, roads and building positions. Field edges, trees and house shapes are filled in to resemble the photos.</li>
   <li>The other turbines are shown parked because reports don’t say which ones were running.</li>
   <li>Sizes follow the maker’s brochure where it gives them. Other sizes, and the position of the control cabinets, are estimates.</li>
  </ul>
- <footer><p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>. Contains modified Copernicus Sentinel data 2026. Elevation: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>. 3D drawing: <a href="https://threejs.org">three.js</a> (MIT).</p></footer>
-</section>
+</div><p class="note">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>. Contains modified Copernicus Sentinel data 2026. Elevation: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a>. 3D drawing: <a href="https://threejs.org">three.js</a> (MIT).</p>
+</div></section>
 </main>
+<nav class="nav" aria-label="Sections"><button data-tab="sim" aria-current=page><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9.5" r="1.6"/><path d="M12 11.1V22M12 7.9V1.8M13.4 10.3l5.4 3.1M10.6 10.3l-5.4 3.1"/></svg><span>3D view</span></button><button data-tab="time"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 7v5.2l3.4 2"/></svg><span>Timeline</span></button><button data-tab="photos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3.5 16.5 9 11l4 4 2.5-2.5 5 4.5M15.8 8.8h.01"/></svg><span>Photos</span></button><button data-tab="cost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V3h6a5 5 0 0 1 0 10H7M4 6.4h15M4 9.6h15"/></svg><span>Cost</span></button><button data-tab="map"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Map</span></button><button data-tab="sources"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4.5 4.5v14H6zM13.8 3v4.6h4.6M9 12.5h6.5M9 16.5h6.5"/></svg><span>Sources</span></button></nav>
+</div>
 <script>
-{const P=[[71.24, 16.79], [80.9, 20.8], [71.53, 24.99], [59.76, 10.83], [52.98, 24.07], [51.41, 11.42], [65.61, 34.62], [44.76, 9.22], [43.14, 25.65], [39.76, 19.92], [33.63, 21.02], [54.16, 41.16], [24.06, 25.72], [39.53, 46.52], [34.94, 44.62], [53.37, 54.73], [18.24, 39.72], [47.55, 56.95], [24.33, 46.26], [42.1, 55.85], [20.12, 44.17], [19.8, 60.26], [15.92, 58.39], [36.06, 73.97], [36.51, 80.39], [30.76, 90.57], [21.33, 89.62]],d=document.getElementById('dots');P.forEach((p,i)=>{const e=document.createElement('i');e.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%';if(!i){e.className='five';const s=document.createElement('span');s.textContent='No. 5';s.style.cssText=e.style.cssText;d.append(s)}d.append(e)})}
-</script>
-<script>
-{const h=document.getElementById('fb'),w=Math.max(280,Math.min(500,h.clientWidth)),f=document.createElement('iframe');f.title='Radyo Merkado Iloilo drone photos of the burned nacelle';f.loading='lazy';f.src='https://www.facebook.com/plugins/post.php?href='+encodeURIComponent('https://www.facebook.com/photo/?fbid=1763900975751279&set=pcb.1763902962417747')+'&show_text=true&width='+w;f.style.cssText='aspect-ratio:auto;width:'+w+'px;max-width:100%;height:'+Math.round(w*.9+195)+'px;background:#fff';h.append(f)}
+{const $=s=>document.querySelector(s),P=[[71.24, 16.79], [80.9, 20.8], [71.53, 24.99], [59.76, 10.83], [52.98, 24.07], [51.41, 11.42], [65.61, 34.62], [44.76, 9.22], [43.14, 25.65], [39.76, 19.92], [33.63, 21.02], [54.16, 41.16], [24.06, 25.72], [39.53, 46.52], [34.94, 44.62], [53.37, 54.73], [18.24, 39.72], [47.55, 56.95], [24.33, 46.26], [42.1, 55.85], [20.12, 44.17], [19.8, 60.26], [15.92, 58.39], [36.06, 73.97], [36.51, 80.39], [30.76, 90.57], [21.33, 89.62]],d=$('#dots');
+P.forEach((p,i)=>{const e=document.createElement('i');e.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%';if(!i){e.className='five';const s=document.createElement('span');s.textContent='No. 5';s.style.cssText=e.style.cssText;d.append(s)}d.append(e)});
+// Facebook's own post embed, made when the Photos tab first opens because it needs the real width
+let fb=false;const embed=()=>{if(fb)return;fb=true;const h=$('#fb'),w=Math.max(280,Math.min(500,h.clientWidth)),f=document.createElement('iframe');f.title='Radyo Merkado Iloilo drone photos of the burned nacelle';f.src='https://www.facebook.com/plugins/post.php?href='+encodeURIComponent('https://www.facebook.com/photo/?fbid=1763900975751279&set=pcb.1763902962417747')+'&show_text=true&width='+w;f.style.cssText='aspect-ratio:auto;width:'+w+'px;max-width:100%;height:'+Math.round(w*.9+195)+'px;background:#fff';h.append(f)};
+const tab=k=>{if(!$('#view-'+k))k='sim';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+k));document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(k==='photos')embed()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab(b.dataset.tab);history.replaceState(null,'',b.dataset.tab==='sim'?location.pathname+location.search:'#'+b.dataset.tab)});
+addEventListener('hashchange',()=>tab(location.hash.slice(1)));if(location.hash)tab(location.hash.slice(1));
+$('#fold').onclick=()=>{const m=$('#sheet').classList.toggle('min');$('#fold').setAttribute('aria-expanded',!m)}}
 </script>
 <script src="app.js" defer></script>
 </body>
